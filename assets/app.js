@@ -76,7 +76,7 @@
       var hasQ = /[؟?]/.test(t);
       var hasEmoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u.test(t);
       var hasBracket = /[\[\]()【】|｜]/.test(t);
-      var hasYou = /(أنت|انت|لك|عندك|جرب|اكتشف|تعلم|شاهد|حمل|ابدأ)/.test(t);
+      var hasYou = /(^|[\s،.!؟:؛\-])(أنت|انت|لك|عندك|جرب|جرّب|اكتشف|تعلم|شاهد|حمل|ابدأ)(?=[\s،.!؟:؛\-]|$)/.test(t);
       var tooLong = chars > L.max;
       var inIdeal = chars >= L.ideal[0] && chars <= L.ideal[1];
       var tooShort = chars < L.ideal[0] * 0.6;
@@ -141,12 +141,11 @@
       var cta = (document.getElementById("cta") || {}).value || "";
       if (!topic) { hide("result"); return; }
       var hook = pick(HOOKS[tone] || HOOKS.vdi);
-      var who = aud ? " ل" + aud : "";
       var bullets = kws.length ? kws : [topic];
       var out = [];
       for (var i = 0; i < 3; i++) {
         var b = ["", "", ""];
-        b[0] = hook + " " + topic + who + ".";
+        b[0] = hook + " " + topic + "." + (aud ? "\nلمن: " + aud : "");
         b[1] = "فهاد الفيديو غادي تلقى:\n" + bullets.slice(0, 4).map(function (k, n) { return "• " + (n === 0 ? topic + " من البداية" : k + " بشرح مبسط"); }).join("\n");
         b[2] = pick(CTAS[cta] || CTAS[""]) + "\n\n#" + topic.replace(/\s+/g, "_") + " #" + (p === "tiktok" ? "fyp" : "محتوى_عربي");
         out.push(b.join("\n\n"));
@@ -412,7 +411,7 @@
       var parsed = [], warn = [];
       lines.forEach(function (l) {
         var m = l.match(/^(\d{1,2}:)?(\d{1,2}):(\d{2})\s*[-–—:]*\s*(.+)$/) || l.match(/^(\d{1,2}):(\d{2})\s*[-–—:]*\s*(.+)$/);
-        if (m && m.length === 5) parsed.push({ s: parseInt(m[1] || 0, 10) * 60 + parseInt(m[2], 10) * 60 + parseInt(m[3], 10), label: m[4] });
+        if (m && m.length === 5) parsed.push({ s: m[1] ? parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60 + parseInt(m[3], 10) : parseInt(m[2], 10) * 60 + parseInt(m[3], 10), label: m[4] });
         else if (m && m.length === 4) parsed.push({ s: parseInt(m[1], 10) * 60 + parseInt(m[2], 10), label: m[3] });
         else if (l) warn.push("ما فهمتش السطر: " + l + " (الكتابة الصحيحة 01:30 اسم المقطع)");
       });
