@@ -409,3 +409,72 @@ input::placeholder,textarea::placeholder{color:#9AA5BD}
   .site-header,.site-footer,.sidebar,.tool-widget .actions{display:none}
   body{background:#fff}
 }
+
+/* ---------- الطباعة والقراءة (نسخة المجلة) ---------- */
+
+.prose{max-width:68ch;font-size:17.5px}
+.prose p{margin:0 0 1.15em}
+.prose > h2{
+  margin-top:46px;margin-bottom:14px;font-size:clamp(21px,2.4vw,26px);
+  padding-top:14px;border-top:1px solid var(--line);
+}
+.prose > h2:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.prose > h3{margin-top:30px;font-size:18.5px}
+.prose ul,.prose ol{margin:0 0 1.25em;padding-inline-start:1.4em}
+.prose li{margin-bottom:.55em}
+.prose a{text-decoration:underline;text-decoration-color:#C9BFFF;text-underline-offset:3px;text-decoration-thickness:1.5px;font-weight:600}
+.prose a:hover{text-decoration-color:var(--brand)}
+.prose blockquote{
+  margin:26px 0;padding:16px 22px;border-inline-start:4px solid var(--brand);
+  background:#F7F5FF;border-radius:0 14px 14px 0;color:var(--ink-2);font-size:16.5px;
+}
+.prose blockquote p:last-child{margin-bottom:0}
+.prose .counter-table{font-size:15px}
+.prose .counter-table th{background:var(--paper-2);padding:11px 10px}
+.prose .counter-table td{padding:11px 10px;vertical-align:top}
+
+.byline{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;
+  font-size:13.5px;color:var(--muted);font-weight:600;
+}
+.byline .dot{opacity:.5}
+
+.author-box{
+  display:flex;gap:16px;align-items:flex-start;margin:44px 0 0;padding:22px;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.author-avatar{
+  width:52px;height:52px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#6C4CF1,#9B7BFF 60%,#0FCB9B 130%);
+}
+.author-box strong{display:block;font-size:16px;margin-bottom:4px}
+.author-box p{margin:0 0 8px;font-size:14.5px;color:var(--muted);line-height:1.8}
+.author-box a{font-size:14px;font-weight:700;text-decoration:none}
+
+.grid-guides{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.guide-card.featured{
+  grid-column:span 2;
+  background:
+    radial-gradient(120% 120% at 100% 0%,#2A1A6B 0%,#0E1424 55%,#101A2E 100%);
+  border-color:#1B2540;color:#fff;
+}
+.guide-card.featured h3{color:#fff;font-size:clamp(21px,2.6vw,27px)}
+.guide-card.featured p{color:#C4CDE4;font-size:15.5px}
+.guide-card.featured .guide-tag{background:rgba(255,255,255,.12);color:#E7E2FF}
+.guide-card.featured .guide-meta{color:#9FABC7;border-top-color:rgba(255,255,255,.14)}
+.guide-card.featured:hover{color:#fff}
+@media (max-width:700px){.guide-card.featured{grid-column:span 1}}
+
+.related a span{display:none}
+@media (min-width:700px){.related a span{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-top:2px}}
+
+/* شاشات صغيرة: مسافات أريح للقراءة */
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .prose{font-size:17px}
+  .prose > h2{margin-top:36px}
+  .section{padding:38px 0 0}
+  .panel,.tool-widget{padding:20px}
+  .author-box{flex-direction:column;gap:12px}
+}
